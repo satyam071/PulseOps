@@ -6,7 +6,7 @@ const repoController = require("../controllers/repos.controller")
 
 const router = express.Router();
 
-router.get("/repos",authMiddleware.authToken,repoController.getRepoFromDB)
-router.get("/repos/sync",authMiddleware.authToken,repoController.getRepoFromGithub)
+router.post("/repos",authMiddleware.authToken,repoController.addRepository)
+router.get("/repos/sync",authMiddleware.authToken,repoController.getRepoFromDB)
 
 module.exports = router

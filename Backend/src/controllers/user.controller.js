@@ -21,8 +21,13 @@ const getMe = async (req, res) => {
 
     const user = await User.findById(decoded.id)
 
+    if(!user){
+      return res.status(401).json({
+        message:"No User Found"
+      })
+    }
+
     return res.status(200).json({
-      message:"User Successfully fetched",
       user
       
     })

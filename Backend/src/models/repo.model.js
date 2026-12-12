@@ -1,45 +1,121 @@
-// src/models/repo.model.js
 const mongoose = require("mongoose");
 
-const repoSchema = new mongoose.Schema(
+const repositorySchema = new mongoose.Schema(
   {
-    // link to your user
+    // Owner of this repository in your application
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
+      index: true,
     },
 
-    // identity
-    githubId: { type: Number, required: true },
-    name: { type: String, required: true },
-    fullName: { type: String, required: true }, // "owner/repo", needed for detail-page calls
-    owner: String,                              // owner.login (shows collaborator repos)
-    htmlUrl: String,                            // "open on GitHub" link
+    githubId: {
+      type: Number,
+      required: true,
+    },
 
-    // shown on the dashboard card
-    private: { type: Boolean, default: false },
-    description: { type: String, default: null },
-    language: { type: String, default: null },
-    stars: { type: Number, default: 0 },
-    openIssues: { type: Number, default: 0 },
-    pushedAt: Date,                             // "last pushed", also used for sorting
+    name: {
+      type: String,
+      required: true,
+    },
 
-    // for filtering and the detail page
-    fork: { type: Boolean, default: false },
-    archived: { type: Boolean, default: false },
-    defaultBranch: String,
+    fullName: {
+      type: String,
+      required: true,
+    },
 
-    // your own field
-    tracked: { type: Boolean, default: false },
+    htmlUrl: {
+      type: String,
+      required: true,
+    },
+
+    cloneUrl: {
+      type: String,
+      required: true,
+    },
+
+    homepage: {
+      type: String,
+      default: null,
+    },
+
+    description: {
+      type: String,
+      default: null,
+    },
+
+    defaultBranch: {
+      type: String,
+      default: "main",
+    },
+
+    language: {
+      type: String,
+      default: null,
+    },
+
+    private: {
+      type: Boolean,
+      default: false,
+    },
+
+    archived: {
+      type: Boolean,
+      default: false,
+    },
+
+    ownerLogin: {
+      type: String,
+      required: true,
+    },
+
+    ownerAvatarUrl: {
+      type: String,
+      default: null,
+    },
+
+    githubCreatedAt: {
+      type: Date,
+      required: true,
+    },
+
+    githubUpdatedAt: {
+      type: Date,
+      required: true,
+    },
+
+    pushedAt: {
+      type: Date,
+      default: null,
+    },
+
+    stars: {
+      type: Number,
+      default: 0,
+    },
+
+    forks: {
+      type: Number,
+      default: 0,
+    },
+
+    openIssues: {
+      type: Number,
+      default: 0,
+    },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+  }
 );
 
-// one row per user per repo, so sync never creates duplicates
-repoSchema.index({ userId: 1, githubId: 1 }, { unique: true });
+// Prevent duplicate repositories for the same user
+repositorySchema.index(
+  { userId: 1, githubId: 1 },
+  { unique: true }
+);
 
-// fast "newest push first" listing on the dashboard
-repoSchema.index({ userId: 1, pushedAt: -1 });
+const repositoryModel = mongoose.model("Repository", repositorySchema);
 
-module.exports = mongoose.model("Repo", repoSchema);
+module.exports = repositoryModel

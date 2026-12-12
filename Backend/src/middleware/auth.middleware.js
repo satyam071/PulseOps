@@ -5,7 +5,7 @@ function authToken(req,res,next){
   try{
     const token = req.cookies.token
     if(!token){
-      res.status(401).json({
+      return res.status(401).json({
         message:"Please Login First"
       })
     }

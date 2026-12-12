@@ -84,11 +84,11 @@ const githubCallback = async (req, res) => {
       httpOnly: true,
     });
 
-    // res.redirect(`${process.env.FRONTEND_URL}/dashboard`)
-    res.json({
-      message: "User Fetched",
-      user,
-    });
+    res.redirect(`http://localhost:5173/home`)
+    // res.json({
+    //   message: "User Fetched",
+    //   user,
+    // });
   } catch (err) {
     console.error(err.response?.data || err.message);
     res.status(500).json({ message: "Error occurred" });

@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { addRepository } from "../../Api/Repos/postRepo";
 
 
 interface Props { }
@@ -99,8 +100,54 @@ const FetchRepos: React.FC<Props> = () => {
   };
 
   // Submit
-  const handleSubmit = () => {
-    console.log("Selected repositories:", selectedRepos);
+  // const handleSubmit = async (repositories: any[]) => {
+  //   console.log("Selected repositories:", selectedRepos);
+  //   //posting repos
+  //   try {
+  //     const response = await Promise.all(
+  //       repositories.map((repo) => {
+  //         addRepository({
+  //           githubId: repo.id,
+  //           name: repo.name,
+  //           fullName: repo.full_name,
+  //           htmlUrl: repo.html_url,
+  //           cloneUrl: repo.clone_url,
+  //           homepage: repo.homepage,
+  //           description: repo.description,
+  //           defaultBranch: repo.default_branch,
+  //           language: repo.language,
+  //           private: repo.private,
+  //           archived: repo.archived,
+  //           ownerLogin: repo.owner.login,
+  //           ownerAvatarUrl: repo.owner.avatar_url,
+  //           githubCreatedAt: repo.created_at,
+  //           githubUpdatedAt: repo.updated_at,
+  //           pushedAt: repo.pushed_at,
+  //           stars: repo.stargazers_count,
+  //           forks: repo.forks_count,
+  //           openIssues: repo.open_issues_count,
+  //         })
+  //       })
+  //     )
+  //     console.log(response);
+
+  //   }catch(error){
+  //     console.log(error)
+  //   }
+
+  // };
+
+  const handleSubmit = async (repositories: RepoType[]) => {
+    try {
+      const response = await Promise.all(
+        repositories.map((repo) =>{
+          return addRepository(repo)})
+      );
+
+      console.log(response);
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const [scrollY, setScrollY] = useState(0);
@@ -466,7 +513,7 @@ const FetchRepos: React.FC<Props> = () => {
 
             <button
               type="button"
-              onClick={handleSubmit}
+              onClick={() => handleSubmit(selectedRepos)}
               disabled={selectedRepos.length === 0}
               className="w-full rounded-full
                 active:translate-y-0

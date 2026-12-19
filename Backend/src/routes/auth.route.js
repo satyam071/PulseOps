@@ -9,4 +9,4 @@ router.get("/github",authController.github)
 router.get("/github/callback",authController.githubCallback)
 
 
-module.exports = router
+module.exports = router;

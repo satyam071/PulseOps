@@ -116,6 +116,6 @@ repositorySchema.index(
   { unique: true }
 );
 
-const repositoryModel = mongoose.model("Repository", repositorySchema);
+const Repo = mongoose.model("Repository", repositorySchema);
 
-module.exports = repositoryModel
+module.exports = Repo
